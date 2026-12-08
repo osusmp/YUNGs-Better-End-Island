@@ -92,23 +92,6 @@ public abstract class ServerLevelMixin extends Level {
 
         IBetterDragonFight betterDragonFight = (IBetterDragonFight) this.getDragonFight();
 
-        // Tick summoning
-        if (!betterDragonFight.hasDragonEverSpawned()
-                && betterDragonFight.getDragonRespawnStage() == null
-                && this.levelData.getGameTime() % 5 == 0) {
-            // Check if any players are within 25 blocks of the center of the island
-            double requiredDist = 25.0D;
-            for (Player player : this.players()) {
-                if (EntitySelector.NO_SPECTATORS.test(player)) {
-                    double xzDistSqr = WorldgenUtils.distSqr(0, 0, player.position().x(), player.position().z()); // (0, 0) is the center of the island
-                    if (xzDistSqr < requiredDist * requiredDist) {
-                        // Found a player in range to trigger summoning the dragon
-                        betterDragonFight.doInitialDragonSpawn();
-                    }
-                }
-            }
-        }
-
         // Tick bell sound
         betterDragonFight.tickBellSound();
     }
